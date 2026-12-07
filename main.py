@@ -1,5 +1,6 @@
 from sentence_transformers import SentenceTransformer
 import torch
+import opener
 
 # 1. Load the model
 model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
@@ -25,7 +26,12 @@ intent_examples = {
                     "Review the modified files, stage all relevant changes, and commit the current project.",
                     "Create a Git commit summarizing the latest implementation. Use a concise, descriptive commit message.",
                 "Check the working tree, identify all uncommitted changes, and commit them without modifying the existing code.",
-    "Commit the current project state using conventional commit message formatting. Do not include generated files or sensitive information."]
+    "Commit the current project state using conventional commit message formatting. Do not include generated files or sensitive information."],
+
+    "open_explorer":["Open File Explorer.","Launch the file manager.",
+                     "Open my PC's file browser.",
+                     "Show me the folders on my computer.",
+                     "Bring up Windows Explorer.]",]
 }
 
 # 3. Pre-encode all example phrases once so live detection is instant
@@ -52,10 +58,9 @@ def detect_intent(user_message, threshold=0.45):
 
     return intent_labels[best_idx], best_score
 
-# 5. Test on unseen user messages
-test_queries = [
-    "can you pls commit the changes for current project"]
 
-for query in test_queries:
-    intent, confidence = detect_intent(query)
-    print(f"Query: '{query}'\n  -> Intent: {intent} (score: {confidence:.4f})\n")
+query = "can you open all the files"
+intent, confidence = detect_intent(query)
+print(f"Query: '{query}'\n  -> Intent: {intent} (score: {confidence:.4f})\n")
+if intent == "open_explorer":
+    opener.code()

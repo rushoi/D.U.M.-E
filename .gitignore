@@ -1,2 +1,3 @@
 .venv
 hello.txt
+__pycache__
